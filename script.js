@@ -1,57 +1,88 @@
 (function () {
-  const watchBtn = document.getElementById("watchBtn");
-  const aboutSection = document.getElementById("about");
-  const introVideo = document.getElementById("introVideo");
-  const seeDoneBtn = document.getElementById("seeDoneBtn");
-  const blowoffBtn = document.getElementById("blowoffBtn");
-  const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const copyFeedback = document.getElementById("copyFeedback");
+  var nav = document.getElementById("nav");
+  var overlay = document.getElementById("overlay");
+  var hamburger = document.getElementById("hamburger");
+  var navPill = document.getElementById("navPill");
+  var navPillLabel = document.getElementById("navPillLabel");
+  var hero = document.getElementById("home");
+  var watchBtn = document.getElementById("watchBtn");
+  var watchSection = document.getElementById("watch-section");
+  var introVideo = document.getElementById("introVideo");
+  var seeDoneBtn = document.getElementById("seeDoneBtn");
+  var copyEmailBtn = document.getElementById("copyEmailBtn");
+  var copyStatus = document.getElementById("copyStatus");
+  var open = false;
 
-  // 1. Clicking "Watch" on Home scrolls to About & plays the video
-  watchBtn?.addEventListener("click", () => {
-    aboutSection?.scrollIntoView({ behavior: "smooth" });
-    if (introVideo && introVideo.querySelector("source")?.getAttribute("src")) {
-      introVideo.play().catch(() => {});
+  setTimeout(function () { nav && nav.classList.add("nav-mounted"); }, 100);
+  setTimeout(function () { hero && hero.classList.add("hero-mounted"); }, 300);
+
+  window.addEventListener("scroll", function () {
+    nav && nav.classList.toggle("scrolled", window.scrollY > 40);
+  });
+
+  function setOpen(next) {
+    open = next;
+    overlay && overlay.classList.toggle("open", open);
+    hamburger && hamburger.classList.toggle("open", open);
+    if (navPillLabel) navPillLabel.textContent = open ? "Close" : "Navigate";
+    hamburger && hamburger.setAttribute("aria-expanded", String(open));
+    navPill && navPill.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
+  }
+
+  hamburger && hamburger.addEventListener("click", function () { setOpen(!open); });
+  navPill && navPill.addEventListener("click", function () { setOpen(!open); });
+
+  overlay && overlay.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setOpen(false); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && open) setOpen(false);
+  });
+
+  watchBtn && watchBtn.addEventListener("click", function () {
+    watchSection && watchSection.scrollIntoView({ behavior: "smooth" });
+    var sourceEl = introVideo && introVideo.querySelector("source");
+    if (introVideo && sourceEl && sourceEl.getAttribute("src")) {
+      introVideo.play().catch(function () {});
     }
   });
 
-  // 2. By the end of the video, highlight "See what I've done" and take user to Experience
-  introVideo?.addEventListener("ended", () => {
-    seeDoneBtn?.classList.add("video-finished");
-    document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
-  });
-
-  // 3. Top-right BLOW OFF toggle
-  blowoffBtn?.addEventListener("click", () => {
-    const active = document.body.classList.toggle("blowoff-active");
-    blowoffBtn.setAttribute("aria-pressed", String(active));
-  });
-
-  // 4. Copy Email button
-  copyEmailBtn?.addEventListener("click", async () => {
-    const email = "ilhamerrami0@gmail.com";
-    try {
-      await navigator.clipboard.writeText(email);
-      if (copyFeedback) copyFeedback.textContent = "Copied ilhamerrami0@gmail.com to clipboard.";
-    } catch {
-      if (copyFeedback) copyFeedback.textContent = "Email: ilhamerrami0@gmail.com";
+  // By the end of the video, show/highlight "See what I've done" to go to experience.html
+  introVideo && introVideo.addEventListener("ended", function () {
+    if (seeDoneBtn) {
+      seeDoneBtn.classList.add("ready-pulse");
+      seeDoneBtn.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
 
-  // 5. Auto-load thumbnails dropped into the `project/` folder
-  document.querySelectorAll(".project-card[data-thumb]").forEach((card) => {
-    const src = card.getAttribute("data-thumb");
-    const wrap = card.querySelector(".project-thumb-wrap");
-    const img = card.querySelector(".project-thumb");
-    if (!src || !wrap || !img) return;
+  copyEmailBtn && copyEmailBtn.addEventListener("click", function () {
+    var email = "ilhamerrami0@gmail.com";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () {
+        if (copyStatus) copyStatus.textContent = "Copied " + email;
+      }).catch(function () {
+        if (copyStatus) copyStatus.textContent = email;
+      });
+    } else if (copyStatus) {
+      copyStatus.textContent = email;
+    }
+  });
 
-    const probe = new Image();
-    probe.onload = () => {
+  document.querySelectorAll(".project-item[data-thumb]").forEach(function (card) {
+    var src = card.getAttribute("data-thumb");
+    var box = card.querySelector(".thumb-box");
+    var img = card.querySelector(".thumb-img");
+    if (!src || !box || !img) return;
+
+    var probe = new Image();
+    probe.onload = function () {
       img.src = src;
-      wrap.hidden = false;
+      box.hidden = false;
     };
-    probe.onerror = () => {
-      wrap.hidden = true;
+    probe.onerror = function () {
+      box.hidden = true;
     };
     probe.src = src;
   });
