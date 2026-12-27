@@ -16,10 +16,6 @@
   setTimeout(function () { nav && nav.classList.add("nav-mounted"); }, 100);
   setTimeout(function () { hero && hero.classList.add("hero-mounted"); }, 300);
 
-  window.addEventListener("scroll", function () {
-    nav && nav.classList.toggle("scrolled", window.scrollY > 40);
-  });
-
   function setOpen(next) {
     open = next;
     overlay && overlay.classList.toggle("open", open);
@@ -41,20 +37,31 @@
     if (e.key === "Escape" && open) setOpen(false);
   });
 
-  // Fade background video on scroll
+  // Cross-fade girl video out and clean background image in on scroll
   function updateBgFade() {
-    var video = document.querySelector(".bg-video-wrap video");
-    if (!video) return;
-    var maxScroll = Math.max(window.innerHeight * 0.8, 280);
+    var girlLayer = document.querySelector(".bg-layer-girl");
+    var cleanLayer = document.querySelector(".bg-layer-clean");
+    if (!girlLayer) return;
+
+    var maxScroll = Math.max(window.innerHeight * 0.5, 200);
     var progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-    var opacity = 1 - progress * 0.92;
-    var scale = 1 + progress * 0.04;
-    video.style.setProperty("--video-opacity", opacity.toFixed(3));
-    video.style.setProperty("--video-scale", scale.toFixed(3));
+
+    girlLayer.style.opacity = String(1 - progress);
+    girlLayer.style.transform = "scale(" + (1 + progress * 0.03).toFixed(3) + ")";
+
+    if (cleanLayer) {
+      cleanLayer.style.opacity = String(progress);
+      cleanLayer.style.transform = "scale(" + (1.03 - progress * 0.03).toFixed(3) + ")";
+    }
   }
 
-  window.addEventListener("scroll", updateBgFade, { passive: true });
-  updateBgFade();
+  function onScroll() {
+    nav && nav.classList.toggle("scrolled", window.scrollY > 40);
+    updateBgFade();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   watchBtn && watchBtn.addEventListener("click", function () {
     watchSection && watchSection.scrollIntoView({ behavior: "smooth" });

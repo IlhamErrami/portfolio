@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="page-home">
- <div class="bg-video-wrap" aria-hidden="true">
+<body>
+  <div class="bg-video-wrap" aria-hidden="true">
     <video
       class="bg-layer bg-layer-girl"
       src="Woman_with_moving_hair_flowers_046da315.mp4"
@@ -30,11 +30,9 @@
   <nav class="nav" id="nav">
     <div class="nav-inner">
       <a class="logo" href="index.html">Ilham Errami</a>
-
       <button class="nav-pill" id="navPill" type="button" aria-expanded="false" aria-controls="overlay">
         <span id="navPillLabel">Navigate</span>
       </button>
-
       <div class="nav-flower" aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" />
@@ -44,7 +42,6 @@
           <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" />
         </svg>
       </div>
-
       <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="overlay">
         <span></span>
         <span></span>
@@ -56,8 +53,8 @@
     <div class="overlay-links">
       <a href="index.html">Home</a>
       <a href="#watch-section">Watch</a>
-      <a href="experience.html">Experience</a>
       <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
       <a href="#contact">Contact Me</a>
     </div>
   </div>
@@ -65,47 +62,42 @@
   <header class="hero" id="home">
     <div class="hero-content">
       <h1>Ilham Errami</h1>
-      <p>Marketer · AEO, SEO &amp; GEO Specialist · Global &amp; Remote</p>
+      <p>Campaign Manager &amp; SEO, AEO / GEO Strategist · Global &amp; Remote</p>
       <div class="hero-cta-row">
         <button class="cta" id="watchBtn" type="button">Watch</button>
-        <a class="cta-ghost" href="projects.html">See my projects</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="panel" id="watch-section">
+    <section class="panel panel-rule" id="watch-section">
       <div class="panel-inner">
-        <p class="eyebrow">01 · ABOUT ME</p>
+        <p class="eyebrow">01 · INTRO</p>
         <h2 class="font-instrument panel-title">Watch</h2>
-
         <div class="video-shell">
-          <video id="introVideo" controls preload="metadata" poster="project/video-poster.jpg">
+          <video id="introVideo" controls playsinline preload="metadata">
             <source src="" type="video/mp4" />
-            Add your video source to #introVideo to play it here.
           </video>
         </div>
-
-        <div class="post-video-actions" id="postVideoActions">
+        <div class="post-video-actions">
           <a class="cta" id="seeDoneBtn" href="experience.html">See what I've done</a>
-          <a class="cta-ghost" href="projects.html">See my projects</a>
+          <a class="cta-ghost" href="projects.html">Projects</a>
         </div>
       </div>
     </section>
 
-    <section class="panel panel-rule contact-panel" id="contact">
+    <section class="panel panel-rule" id="contact">
       <div class="panel-inner contact-align">
-        <p class="eyebrow">02 · CONTACT ME</p>
-        <h2 class="font-instrument contact-title">Let’s work together.</h2>
-        <p class="contact-meta">Global · Remote · Available for campaign &amp; content roles</p>
-
+        <p class="eyebrow">CONTACT ME</p>
+        <h2 class="font-instrument contact-title">Let's work together</h2>
+        <p class="contact-meta">Open to remote roles, consulting, and collaborations.</p>
         <div class="contact-pills">
           <a class="cta" href="mailto:ilhamerrami0@gmail.com">ilhamerrami0@gmail.com</a>
           <button class="cta-ghost" id="copyEmailBtn" type="button">Copy Email</button>
-          <a class="cta-ghost" href="https://www.linkedin.com/in/ilham-e-62073523b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="cta-ghost" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="cta-ghost" href="https://github.com/IlhamErrami" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
-        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
       </div>
     </section>
   </main>

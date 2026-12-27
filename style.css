@@ -24,7 +24,7 @@ body.menu-open {
   font-family: "Instrument Serif", serif;
 }
 
-/* ——— Fixed Floral Video Background ——— */
+/* ——— Fixed Floral Video & Transition Background ——— */
 .bg-video-wrap {
   position: fixed;
   inset: 0;
@@ -34,18 +34,31 @@ body.menu-open {
   pointer-events: none;
 }
 
-.bg-video-wrap video {
+.bg-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: var(--video-opacity, 1);
-  transform: scale(var(--video-scale, 1));
   will-change: opacity, transform;
+}
+
+.bg-layer-girl {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.bg-layer-clean {
+  opacity: 0;
+  transform: scale(1.03);
+  z-index: 1;
 }
 
 .bg-scrim {
   position: absolute;
   inset: 0;
+  z-index: 3;
   background: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.16) 0%,
@@ -530,22 +543,28 @@ body.menu-open {
 }
 
 @media (min-width: 768px) {
-  .nav-inner { padding: 0 2.5rem; height: 5rem; }
-  .logo { font-size: 1.5rem; }
-  .nav-pill, .nav-flower { display: flex; }
-  .hamburger { display: none; }
-  .overlay-links a { font-size: 3.75rem; }
+  .nav-inner {
+    padding: 0 2.5rem;
+    height: 5rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
 
-  .hero-content { padding-bottom: 5rem; }
-  .hero h1 { font-size: 4rem; margin-bottom: 1.25rem; }
-  .hero p { font-size: 1.125rem; margin-bottom: 2rem; }
-  .cta, .cta-ghost { font-size: 1rem; }
+  .logo {
+    justify-self: start;
+    font-size: 1.5rem;
+  }
 
-  .panel { padding: 7rem 2.5rem; }
-  .panel-title { font-size: 3.5rem; }
-  .contact-title { font-size: 4.5rem; }
-}
+  .nav-pill {
+    display: flex;
+    justify-self: center;
+  }
 
+  .nav-flower {
+    display: flex;
+    justify-self: end;
+  }
 @media (min-width: 1024px) {
   .hero h1 { font-size: 4.75rem; }
 }
