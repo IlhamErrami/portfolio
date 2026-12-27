@@ -41,6 +41,21 @@
     if (e.key === "Escape" && open) setOpen(false);
   });
 
+  // Fade background video on scroll
+  function updateBgFade() {
+    var video = document.querySelector(".bg-video-wrap video");
+    if (!video) return;
+    var maxScroll = Math.max(window.innerHeight * 0.8, 280);
+    var progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    var opacity = 1 - progress * 0.92;
+    var scale = 1 + progress * 0.04;
+    video.style.setProperty("--video-opacity", opacity.toFixed(3));
+    video.style.setProperty("--video-scale", scale.toFixed(3));
+  }
+
+  window.addEventListener("scroll", updateBgFade, { passive: true });
+  updateBgFade();
+
   watchBtn && watchBtn.addEventListener("click", function () {
     watchSection && watchSection.scrollIntoView({ behavior: "smooth" });
     var sourceEl = introVideo && introVideo.querySelector("source");
